@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KORA Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #08090d;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.login-card {
+    width: 90%;
+    max-width: 410px;
+    padding: 40px 30px;
+    background: #12141b;
+    border: 1px solid #292c36;
+    border-radius: 22px;
+    box-shadow: 0 25px 80px #0008;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h1 {
+    font-size: 34px;
+    letter-spacing: 9px;
+}
+
+.logo p {
+    color: #858995;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #858995;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.field {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #c5c7cf;
+    margin-bottom: 9px;
+}
+
+.input-box {
+    position: relative;
+    height: 52px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: #1b1e27;
+    border: 1px solid #343844;
+    border-radius: 10px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    padding: 0 15px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.input-box input::placeholder {
+    color: #666b77;
+}
+
+.password-box {
+    overflow: visible;
+    transform-origin: left center;
+}
+
+/* Native password typing: no overlay while typing */
+.password-box .password-input {
+    color: white;
+    caret-color: white;
+    position: relative;
+    z-index: 2;
+    letter-spacing: normal;
+    padding-right: 60px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #9297a5;
+    font-size: 11px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.password-visual {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    pointer-events: none;
+    z-index: 3;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.password-character {
+    display: inline-block;
+    color: white;
+    font-size: 17px;
+    line-height: 1;
+    opacity: 1;
+    flex-shrink: 0;
+}
+
+/* Original right-side opening */
+.password-box.pouring {
+    border-right: none;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    animation: tiltBox 3.2s ease-in-out forwards;
+}
+
+@keyframes tiltBox {
+    0% {
+        transform: rotate(0deg);
+    }
+    15% {
+        transform: rotate(4deg);
+    }
+    80% {
+        transform: rotate(4deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* Original throwing animation */
+.password-box.pouring .password-character {
+    animation: characterExit 2.5s ease-in forwards;
+    animation-delay: var(--delay);
+}
+
+@keyframes characterExit {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+
+    45% {
+        transform: translate(180px, 0);
+        opacity: 1;
+    }
+
+    65% {
+        transform: translate(320px, 0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(360px, 150px);
+        opacity: 0;
+    }
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 25px;
+    color: #aeb8ff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #101116;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #dce0ff;
+}
+
+.login-btn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.message {
+    min-height: 18px;
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 28px;
+    color: #858995;
+    font-size: 13px;
+}
+
+.signup a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">
+        <h1>KORA</h1>
+        <p>Connect. Work. Grow.</p>
+    </div>
+
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to continue to your account.</p>
+
+    <form id="loginForm">
+
+        <div class="field">
+            <label for="email">Email address</label>
+
+            <div class="input-box">
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+
+            <div class="input-box password-box" id="passwordBox">
+
+                <input
+                    type="password"
+                    id="password"
+                    class="password-input"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <div
+                    class="password-visual"
+                    id="passwordVisual">
+                </div>
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    id="togglePassword">
+                    SHOW
+                </button>
+
+            </div>
+        </div>
+
+        <a href="#" class="forgot">Forgot password?</a>
+
+        <button type="submit" class="login-btn" id="loginButton">
+            Sign In
+        </button>
+
+        <div class="message" id="message" role="alert"></div>
+
+    </form>
+
+    <div class="signup">
+        Don't have an account?
+        <a href="#">Create account</a>
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const passwordBox = document.getElementById("passwordBox");
+const passwordVisual = document.getElementById("passwordVisual");
+const togglePassword = document.getElementById("togglePassword");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+
+let animationRunning = false;
+let isPasswordVisible = false;
+
+/* Show and hide password normally */
+togglePassword.addEventListener("click", () => {
+    if (animationRunning) return;
+
+    isPasswordVisible = !isPasswordVisible;
+
+    passwordInput.type = isPasswordVisible ? "text" : "password";
+
+    togglePassword.textContent =
+        isPasswordVisible ? "HIDE" : "SHOW";
+});
+
+/* Clear warning when credentials are edited */
+emailInput.addEventListener("input", () => {
+    if (!animationRunning) {
+        message.textContent = "";
+    }
+});
+
+passwordInput.addEventListener("input", () => {
+    if (!animationRunning) {
+        message.textContent = "";
+    }
+});
+
+/*
+  Create temporary visual copies ONLY when spilling.
+  The real password input remains untouched during normal typing.
+*/
+function createSpillCharacters(passwordLength) {
+    passwordVisual.innerHTML = "";
+
+    for (let i = 0; i < passwordLength; i++) {
+        const span = document.createElement("span");
+
+        span.className = "password-character";
+        span.textContent = "•";
+
+        span.style.setProperty(
+            "--delay",
+            `${i * 0.16}s`
+        );
+
+        passwordVisual.appendChild(span);
+    }
+}
+
+/* Original password spilling animation */
+function spillPassword() {
+    const passwordLength = passwordInput.value.length;
+
+    if (!passwordLength || animationRunning) {
+        finishAnimation();
+        return;
+    }
+
+    animationRunning = true;
+
+    // Capture the password before clearing it.
+    createSpillCharacters(passwordLength);
+
+    // Hide the native characters only during the animation.
+    passwordInput.style.color = "transparent";
+    passwordInput.style.caretColor = "transparent";
+
+    isPasswordVisible = false;
+    passwordInput.type = "password";
+
+    togglePassword.textContent = "SHOW";
+    togglePassword.style.display = "none";
+
+    // Start the original pouring effect.
+    passwordBox.classList.add("pouring");
+
+    // Clear the actual password after the animation begins.
+    setTimeout(() => {
+        passwordInput.value = "";
+    }, 300);
+
+    const duration = 2500 + (passwordLength - 1) * 160;
+
+    // Restore the input when all visual characters have exited.
+    setTimeout(() => {
+        passwordBox.classList.remove("pouring");
+
+        passwordVisual.innerHTML = "";
+
+        passwordInput.value = "";
+        passwordInput.style.color = "white";
+        passwordInput.style.caretColor = "white";
+
+        togglePassword.style.display = "block";
+
+        finishAnimation();
+        passwordInput.focus();
+
+    }, duration + 500);
+}
+
+function finishAnimation() {
+    animationRunning = false;
+    loginButton.disabled = false;
+    loginButton.textContent = "Sign In";
+}
+
+/* Demo login */
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (animationRunning) return;
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    // Demonstration credentials
+    if (
+        email === "user@kora.com" &&
+        password === "123456"
+    ) {
+        message.style.color = "#5ce3a0";
+        message.textContent = "✓ Welcome back!";
+        return;
+    }
+
+    message.style.color = "#ff7373";
+    message.textContent =
+        "Invalid email or password. Please try again.";
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Checking...";
+
+    setTimeout(() => {
+        spillPassword();
+    }, 350);
+});
+</script>
+
+</body>
+</html>
